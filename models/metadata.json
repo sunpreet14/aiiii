@@ -1,0 +1,102 @@
+{
+  "trained_at": "2026-04-28T18:18:34.719513",
+  "dataset_sizes": {
+    "shipments": 5000,
+    "suppliers": 240,
+    "inventory": 5300,
+    "demand": 2880
+  },
+  "model_performance": {
+    "delay_predictor_accuracy": 0.813,
+    "transit_regressor_r2": 0.6486,
+    "transit_regressor_mae_days": 0.724,
+    "demand_forecaster_r2": 0.8966,
+    "demand_forecaster_mae_units": 807.2,
+    "supplier_scorer_r2": 0.9104,
+    "inventory_risk_accuracy": 0.9283,
+    "anomaly_contamination": 0.05,
+    "route_clusters": 4
+  },
+  "features": {
+    "delay_predictor": [
+      "month",
+      "quarter",
+      "day_of_week",
+      "is_monsoon",
+      "origin_enc",
+      "destination_enc",
+      "supplier_enc",
+      "carrier_enc",
+      "transport_mode_enc",
+      "product_enc",
+      "supplier_reliability",
+      "carrier_reliability",
+      "distance_km",
+      "quantity_units",
+      "weight_kg",
+      "total_value_inr",
+      "base_transit_days",
+      "gst_rate"
+    ],
+    "transit_regressor": [
+      "month",
+      "quarter",
+      "day_of_week",
+      "is_monsoon",
+      "origin_enc",
+      "destination_enc",
+      "supplier_enc",
+      "carrier_enc",
+      "transport_mode_enc",
+      "product_enc",
+      "supplier_reliability",
+      "carrier_reliability",
+      "distance_km",
+      "quantity_units",
+      "weight_kg",
+      "total_value_inr",
+      "base_transit_days",
+      "gst_rate"
+    ],
+    "anomaly_detector": [
+      "distance_km",
+      "quantity_units",
+      "weight_kg",
+      "total_value_inr",
+      "base_transit_days",
+      "actual_transit_days",
+      "delay_days",
+      "supplier_reliability",
+      "carrier_reliability"
+    ],
+    "demand_forecaster": [
+      "month",
+      "sin_month",
+      "cos_month",
+      "product_enc",
+      "city_enc",
+      "city_factor",
+      "base_demand"
+    ],
+    "supplier_scorer": [
+      "month",
+      "orders_count",
+      "on_time_rate",
+      "defect_rate",
+      "avg_lead_time_days",
+      "invoice_accuracy",
+      "responsiveness_score",
+      "category_enc"
+    ],
+    "inventory_risk": [
+      "month",
+      "current_stock",
+      "capacity",
+      "reorder_level",
+      "safety_stock",
+      "demand_rate_day",
+      "utilization_pct",
+      "days_of_supply"
+    ]
+  }
+}
